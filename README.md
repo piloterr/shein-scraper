@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SHEIN Product API](#shein-product-api) | `/v2/shein/product` | 1 | Retrieve one SHEIN product, including price, images, sizes, and recent reviews. |
-| [SHEIN Search API](#shein-search-api) | `/v2/shein/search` | 1 | List SHEIN products for a keyword or a search URL. |
+| [SHEIN Product API](#shein-product-api) | `/v2/shein/product` | 100 | Retrieve one SHEIN product, including price, images, sizes, and recent reviews. |
+| [SHEIN Search API](#shein-search-api) | `/v2/shein/search` | 100 | List SHEIN products for a keyword or a search URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Retrieve one SHEIN product, including price, images, sizes, and recent reviews.
 
-`GET | POST https://api.piloterr.com/v2/shein/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shein/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -219,7 +219,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List SHEIN products for a keyword or a search URL.
 
-`GET | POST https://api.piloterr.com/v2/shein/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shein/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -417,7 +417,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/shein/product` **1**, `/v2/shein/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/shein/product` **100**, `/v2/shein/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the SHEIN API return?
 
