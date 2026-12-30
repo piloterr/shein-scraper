@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="SHEIN Scraper API by Piloterr – scrape SHEIN data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shein-scraper"><img src="images/banner.png" alt="SHEIN Scraper API by Piloterr – scrape SHEIN data as JSON" width="100%"></a>
 </p>
 
 # SHEIN Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr SHEIN Scraper API** lets you extract public data from SHEIN as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **SHEIN Product API** — Retrieve one SHEIN product, including price, images, sizes, and recent reviews.
-- **SHEIN Search API** — List SHEIN products for a keyword or a search URL.
+- **SHEIN Product API** — Get one SHEIN US fashion product from its URL or goods ID: price, images, sizes, stock and recent reviews, to monitor listings.
+- **SHEIN Search API** — Search the SHEIN US fashion store by keyword or search URL and get products with price, rating and images, to track a catalog.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SHEIN Product API](#shein-product-api) | `/v2/shein/product` | 100 | Retrieve one SHEIN product, including price, images, sizes, and recent reviews. |
-| [SHEIN Search API](#shein-search-api) | `/v2/shein/search` | 100 | List SHEIN products for a keyword or a search URL. |
+| [SHEIN Product API](#shein-product-api) | `/v2/shein/product` | 100 | Get one SHEIN US fashion product from its URL or goods ID |
+| [SHEIN Search API](#shein-search-api) | `/v2/shein/search` | 100 | Search the SHEIN US fashion store by keyword or search URL and get products with price, rating and images, to track a catalog. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## SHEIN Product API
 
-Retrieve one SHEIN product, including price, images, sizes, and recent reviews.
+Get one SHEIN US fashion product from its URL or goods ID: price, images, sizes, stock and recent reviews, to monitor listings.
 
 `GET | POST https://api.piloterr.com/v2/shein/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Retrieve one SHEIN product, including price, images, sizes, and recent reviews.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | SHEIN product URL or goods id. |
+| `query` | string | ✅ | SHEIN product URL or numeric goods ID. |
 
 ### Python example
 
@@ -151,7 +151,7 @@ Example response from the API reference, abridged — real values depend on the 
   "name": "Aloruh Women's Elegant Halter Neck Tie Mini Dress",
   "brand": "Aloruh",
   "image": "https://img.ltwebstatic.com/v4/j/dps/PS2026090320862/914b31c2b54be30c09b811e95b061c408ce64ea6f449c119c7619e302db77e35_thumbnail_405x552.jpg",
-  "price": 72.49,
+  "price": 39.93,
   "sizes": [
     "XS",
     "S"
@@ -168,6 +168,12 @@ Example response from the API reference, abridged — real values depend on the 
       "author": "example",
       "rating": 5,
       "content": "Wore it for my bday and got a bunch of compliments! True to size and very comfortable! Looks great in pictures 😊 definitely going to look…"
+    },
+    {
+      "date": "2026-09-08 20:54:55",
+      "author": "example",
+      "rating": 5,
+      "content": "Super cute dress with built-in shorts so you're protected from any slips I love the fabric and the flow of the dress super comfy i would …"
     }
   ],
   "sold_by": "Sold by SHEIN",
@@ -175,13 +181,13 @@ Example response from the API reference, abridged — real values depend on the 
   "currency": "USD",
   "goods_id": "564689578",
   "in_stock": true,
-  "recent_sales": "10k+",
+  "recent_sales": "600+",
   "review_count": 1001,
-  "price_display": "$72.49",
-  "promotion_end": "2026-12-27 23:59:59",
-  "original_price": 115.14,
-  "discount_percent": 37,
-  "original_price_display": "$115.14"
+  "price_display": "$39.93",
+  "promotion_end": "2026-12-30 23:59:59",
+  "original_price": 64.22,
+  "discount_percent": 38,
+  "original_price_display": "$64.22"
 }
 ```
 
@@ -189,35 +195,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `spu` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | number |  |
-| `sizes` | string[] |  |
-| `stock` | integer |  |
-| `images` | string[] |  |
-| `rating` | number |  |
-| `reviews[]` | object[] |  |
+| `sku` | string | SHEIN SKU number. |
+| `spu` | string | Code of the product family. |
+| `url` | string | Product page URL on the US store. |
+| `name` | string | Product title. |
+| `brand` | string | Store or brand name. |
+| `image` | string | Main image URL. |
+| `price` | number | Current price. |
+| `sizes` | string[] | Size labels of the product. |
+| `stock` | integer | Stock figure reported by the store. |
+| `images` | string[] | All image URLs. |
+| `rating` | number | Average review rating out of 5. |
+| `reviews[]` | object[] | Up to 3 reviews with rating, content, date and masked author. |
 | `reviews[].date` | string |  |
 | `reviews[].author` | string |  |
 | `reviews[].rating` | integer |  |
 | `reviews[].content` | string |  |
-| `sold_by` | string |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `goods_id` | string |  |
-| `in_stock` | boolean |  |
-| `recent_sales` | string |  |
-| `review_count` | integer |  |
-| `price_display` | string |  |
-| `promotion_end` | string |  |
+| `sold_by` | string | Seller mention of the listing. |
+| `category` | string | Category name. |
+| `currency` | string | Currency code of the prices. |
+| `goods_id` | string | SHEIN goods ID. |
+| `in_stock` | boolean | Whether the product can be bought. |
+| `recent_sales` | string | Sales over the last 90 days, as a rounded label. |
+| `review_count` | integer | Number of reviews. |
+| `price_display` | string | Current price as shown, with its symbol. |
+| `promotion_end` | string | End time of the running promotion. |
 
 ## SHEIN Search API
 
-List SHEIN products for a keyword or a search URL.
+Search the SHEIN US fashion store by keyword or search URL and get products with price, rating and images, to track a catalog.
 
 `GET | POST https://api.piloterr.com/v2/shein/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -225,7 +231,7 @@ List SHEIN products for a keyword or a search URL.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a SHEIN search URL. |
+| `query` | string | ✅ | Keyword, or a SHEIN search URL containing /pdsearch/. A keyword returns the first page; a URL also reads its page number. |
 
 ### Python example
 
@@ -267,9 +273,7 @@ type SheinSearch = {
     in_stock?: boolean;
     review_count?: number;
     price_display?: string;
-    original_price?: number;
     discount_percent?: number;
-    original_price_display?: string;
   }[];
   pagination?: {
     next?: string;
@@ -314,34 +318,55 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "sku": "sz260112133381631238678",
-      "spu": "z2601121333816312",
-      "url": "https://us.shein.com/Aloruh-Women-s-One-Shoulder-Asymmetrical-Design-Ruched-Mini-Dress-p-558797405.html",
-      "name": "Aloruh Women's One Shoulder Asymmetrical Design Ruched Mini Dress",
-      "image": "https://img.ltwebstatic.com/v4/j/smartflow/2026/08/17/ca/178697483712b2271a145a33c6d2cc8f85b552c738_thumbnail_405x552.jpg",
-      "price": 45.34,
+      "sku": "sz25040298389670875",
+      "spu": "z250402983896",
+      "url": "https://us.shein.com/MISSGUIDED-One-Shoulder-Drape-Jersey-Maxi-Dress-With-Side-Split-And-Tie-Back-Waist-Cinch-Formal-Evening-Gown-p-46642…",
+      "name": "MISSGUIDED One Shoulder Drape Jersey Maxi Dress With Side Split And Tie Back Waist Cinch Formal Evening Gown",
+      "image": "https://img.ltwebstatic.com/v4/j/sxfs/2026/05/12/71/1778556796a6564c9982fb01ed5a27e0f1ad130cf9_thumbnail_405x552.jpg",
+      "price": 91.75,
       "images": [
-        "https://img.ltwebstatic.com/v4/j/smartflow/2026/08/17/ca/178697483712b2271a145a33c6d2cc8f85b552c738_thumbnail_405x552.jpg",
-        "https://img.ltwebstatic.com/v4/j/smartflow/2026/08/17/81/1786974837ca6659b9b40d39c49b87f0a358a74177_thumbnail_405x552.jpg"
+        "https://img.ltwebstatic.com/v4/j/sxfs/2026/05/12/71/1778556796a6564c9982fb01ed5a27e0f1ad130cf9_thumbnail_405x552.jpg",
+        "https://img.ltwebstatic.com/v4/j/sxfs/2026/05/12/4f/177855679714b93ec438474d30b6047879f3b5ded5_thumbnail_405x552.jpg"
       ],
-      "rating": 4.65,
-      "category": "Women Mini Dresses",
+      "rating": 4.78,
+      "category": "Women Long Dresses",
       "currency": "USD",
-      "goods_id": "558797405",
+      "goods_id": "466429896",
       "in_stock": true,
-      "review_count": 1001,
-      "price_display": "$45.34",
-      "original_price": 50.96,
-      "discount_percent": 11,
-      "original_price_display": "$50.96"
+      "review_count": 197,
+      "price_display": "$91.75",
+      "discount_percent": 0
+    },
+    {
+      "sku": "sz260813164189945072075",
+      "spu": "z2607061755397296",
+      "url": "https://us.shein.com/Avenya-Halter-Neck-Tie-Back-Open-Back-Sexy-Elegant-Romantic-Ruffle-Mini-Dress-Party-Dinner-Date-Night-Wedding-Guest-…",
+      "name": "Avenya Halter Neck Tie Back Open Back Sexy Elegant Romantic Ruffle Mini Dress, Party Dinner Date Night, Wedding Guest Outfit, Birthday Da…",
+      "image": "https://img.ltwebstatic.com/v4/j/dps/PS2026122310233/cfcca3acc1eec9197b50e11f06bec70e1f92645ffd6230c554d4efc6b93a7c69_thumbnail_405x552.jpg",
+      "price": 64.68,
+      "images": [
+        "https://img.ltwebstatic.com/v4/j/dps/PS2026122310233/cfcca3acc1eec9197b50e11f06bec70e1f92645ffd6230c554d4efc6b93a7c69_thumbnail_405x552.jpg",
+        "https://img.ltwebstatic.com/v4/j/dps/PS2026122310233/a3e39c4b5c3a41eca44e9c664309bae331132501d61a3b055a9b40f271374fc7_thumbnail_405x552.jpg"
+      ],
+      "rating": 4.27,
+      "category": "Women Short Dresses",
+      "currency": "USD",
+      "goods_id": "559080399",
+      "in_stock": true,
+      "review_count": 288,
+      "price_display": "$64.68",
+      "promotion_end": "2026-12-29 09:00:00",
+      "original_price": 76.93,
+      "discount_percent": 16,
+      "original_price_display": "$76.93"
     }
   ],
   "pagination": {
     "next": "https://us.shein.com/pdsearch/dress/?page=2",
     "page": 1,
-    "per_page": 15,
+    "per_page": 19,
     "total_pages": null,
-    "total_results": 22088
+    "total_results": 19242
   }
 }
 ```
@@ -350,7 +375,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: goods_id, name, url, sku, category, images, price, currency, rating and review_count. |
 | `results[].sku` | string |  |
 | `results[].spu` | string |  |
 | `results[].url` | string |  |
@@ -365,10 +390,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].in_stock` | boolean |  |
 | `results[].review_count` | integer |  |
 | `results[].price_display` | string |  |
-| `results[].original_price` | number |  |
 | `results[].discount_percent` | integer |  |
-| `results[].original_price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages (null) and next, the URL of the following page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -402,7 +425,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — SHEIN plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — SHEIN plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -418,7 +441,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/shein/product` **100**, `/v2/shein/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/shein/product` **100**, `/v2/shein/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper) for plans.
 
 ### What data does the SHEIN API return?
 
@@ -457,20 +480,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shein-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shein-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shein-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>SHEIN is a trademark of its respective owner. This repository is not affiliated with or endorsed by SHEIN. Examples are released under the MIT license.</sub>
